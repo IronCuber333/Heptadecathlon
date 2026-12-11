@@ -1,0 +1,159 @@
+{
+ "version": "v1-2026-12",
+ "sigma": 130,
+ "events": [
+  {
+   "id": "333",
+   "name": "3x3",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 6.49,
+   "b": 127.16,
+   "c": 3.15771
+  },
+  {
+   "id": "222",
+   "name": "2x2",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 1.43,
+   "b": 43.1751,
+   "c": 2.393414
+  },
+  {
+   "id": "444",
+   "name": "4x4",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 23.98,
+   "b": 193.1312,
+   "c": 2.948465
+  },
+  {
+   "id": "555",
+   "name": "5x5",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 42.00826,
+   "b": 306.1412,
+   "c": 2.959732
+  },
+  {
+   "id": "666",
+   "name": "6x6",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 73.04392,
+   "b": 459.5408,
+   "c": 2.884931
+  },
+  {
+   "id": "777",
+   "name": "7x7",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 105.61654,
+   "b": 574.6424,
+   "c": 2.638466
+  },
+  {
+   "id": "333oh",
+   "name": "OH",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 9.6427,
+   "b": 118.705,
+   "c": 2.86671
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 2.79,
+   "b": 57.5856,
+   "c": 1.958965
+  },
+  {
+   "id": "minx",
+   "name": "Megaminx",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 29.96172,
+   "b": 315.4752,
+   "c": 2.68437
+  },
+  {
+   "id": "pyram",
+   "name": "Pyraminx",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 1.89,
+   "b": 43.8498,
+   "c": 1.577619
+  },
+  {
+   "id": "skewb",
+   "name": "Skewb",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 2.16,
+   "b": 47.5734,
+   "c": 2.238744
+  },
+  {
+   "id": "sq1",
+   "name": "Square-1",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 6.01145,
+   "b": 119.558,
+   "c": 2.236947
+  },
+  {
+   "id": "333fm",
+   "name": "FMC",
+   "basis": "average",
+   "higher_better": false,
+   "T1000": 20.0,
+   "b": 63.0,
+   "c": 1.44297
+  },
+  {
+   "id": "333bf",
+   "name": "3BLD",
+   "basis": "single",
+   "higher_better": false,
+   "T1000": 14.31071,
+   "b": 647.13,
+   "c": 1.599501
+  },
+  {
+   "id": "444bf",
+   "name": "4BLD",
+   "basis": "single",
+   "higher_better": false,
+   "T1000": 62.50457,
+   "b": 2302.13,
+   "c": 2.109556
+  },
+  {
+   "id": "555bf",
+   "name": "5BLD",
+   "basis": "single",
+   "higher_better": false,
+   "T1000": 130.51578,
+   "b": 3348.43,
+   "c": 1.816569
+  },
+  {
+   "id": "333mbf",
+   "name": "MBLD",
+   "basis": "single",
+   "higher_better": true,
+   "T1000": 55.248731,
+   "b": 0.333333,
+   "c": 2.679572
+  }
+ ]
+}
