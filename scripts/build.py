@@ -80,7 +80,7 @@ def main():
 
     evs = [e["id"] for e in params["events"]]
     def rows(df, rk):
-        return [[int(r[rk]), int(r.wr), i, r["name"], r.country, round(float(r.total), 1),
+        return [[int(r[rk]), int(r.wr), i, r["name"], r.country, int(round(float(r.total))),
                  [int(round(r[e])) for e in evs]] for i, r in df.head(TOP_N).iterrows()]
     def dump(path, obj):
         os.makedirs(os.path.dirname(path), exist_ok=True)

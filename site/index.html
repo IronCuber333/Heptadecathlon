@@ -44,7 +44,7 @@ a{color:var(--acc)}
 <p class="lead">スピードキューブ 全種目力ランキング</p>
 <p class="sub">17種目の記録を十種競技(デカスロン)型の採点表で点数化し、合計した指標です。行を選ぶと種目別の点数を表示します。
   <!-- 記事のURLを href に入れてください。空のままならリンクは表示されません。 -->
-  <a id="about" href="https://note.com/ironcuber333/n/n10e4101be592">詳しくはこちら</a></p>
+  <a id="about" href="">詳しくはこちら</a></p>
 <div class="ctl">
   <select id="region" aria-label="地域"></select>
   <input id="q" type="search" placeholder="名前またはWCA IDで絞り込み" aria-label="絞り込み">
@@ -82,7 +82,7 @@ async function load(){
 function filter(){const q=$("q").value.trim().toLowerCase();view=q?rows.filter(r=>r[2].toLowerCase().includes(q)||r[3].toLowerCase().includes(q)):rows;page=0;open=null;render()}
 function render(){
   const s=view.slice(page*PER,page*PER+PER);let h="";
-  s.forEach(r=>{h+=`<tr class="p" tabindex="0" data-id="${r[2]}"><td class="n">${r[0]}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="n">${r[5].toFixed(1)}</td><td class="n">${r[1]}</td>`+r[6].map(p=>`<td class="n e">${p}</td>`).join("")+`</tr>`;
+  s.forEach(r=>{h+=`<tr class="p" tabindex="0" data-id="${r[2]}"><td class="n">${r[0]}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="n">${Math.round(r[5])}</td><td class="n">${r[1]}</td>`+r[6].map(p=>`<td class="n e">${p}</td>`).join("")+`</tr>`;
     if(open===r[2]){const m=Math.max(...r[6],1000);h+=`<tr class="det"><td colspan="${COLS}"><div class="ev">`+r[6].map((p,i)=>`<span>${esc(meta.events[i])}</span><i style="width:${p/m*100}%"></i><span class="n">${p}</span>`).join("")+`</div><a href="https://www.worldcubeassociation.org/persons/${r[2]}" target="_blank" rel="noopener">WCAの記録ページ</a></td></tr>`}});
   $("tb").innerHTML=h||`<tr><td colspan="${COLS}">該当する選手がいません。別の名前やIDで検索してください。</td></tr>`;
   const pages=Math.max(1,Math.ceil(view.length/PER));

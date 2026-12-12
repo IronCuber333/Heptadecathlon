@@ -76,7 +76,7 @@
   },
   {
    "id": "minx",
-   "name": "Megaminx",
+   "name": "Mega",
    "basis": "average",
    "higher_better": false,
    "T1000": 29.96172,
@@ -85,7 +85,7 @@
   },
   {
    "id": "pyram",
-   "name": "Pyraminx",
+   "name": "Pyra",
    "basis": "average",
    "higher_better": false,
    "T1000": 1.89,
@@ -103,7 +103,7 @@
   },
   {
    "id": "sq1",
-   "name": "Square-1",
+   "name": "Sq1",
    "basis": "average",
    "higher_better": false,
    "T1000": 6.01145,
