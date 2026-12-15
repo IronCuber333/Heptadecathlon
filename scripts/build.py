@@ -73,6 +73,11 @@ def main():
         cont_of = dict(zip(countries["id"], countries[col(countries, "continent_id", "continentId")]))
         if conts is not None: cont_names = dict(zip(conts["id"], conts["name"]))
     P["continent"] = P["country"].map(cont_of).fillna("")
+    cname = {}
+    if countries is not None:  # display name (e.g. id "USA" -> "United States"); falls back to the id
+        ncol = next((c for c in ("name", "name_en") if c in countries.columns), None)
+        if ncol: cname = dict(zip(countries["id"], countries[ncol]))
+    P["country_name"] = P["country"].map(cname).fillna(P["country"])
     P = P.sort_values("total", ascending=False)
     P["wr"] = P["total"].rank(ascending=False, method="min").astype(int)
     P["cr"] = P.groupby("continent")["total"].rank(ascending=False, method="min").astype(int)
@@ -80,7 +85,7 @@ def main():
 
     evs = [e["id"] for e in params["events"]]
     def rows(df, rk):
-        return [[int(r[rk]), int(r.wr), i, r["name"], r.country, int(round(float(r.total))),
+        return [[int(r[rk]), int(r.wr), i, r["name"], r.country_name, int(round(float(r.total))),
                  [int(round(r[e])) for e in evs]] for i, r in df.head(TOP_N).iterrows()]
     def dump(path, obj):
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -94,7 +99,7 @@ def main():
         "built_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "events": [e["name"] for e in params["events"]], "top_n": TOP_N,
         "continents": sorted([[slug(c), cont_names.get(c, c.strip("_"))] for c in P.continent.unique() if c], key=lambda x: x[1]),
-        "countries": sorted([[slug(c), c, int(n)] for c, n in P.country.value_counts().items()], key=lambda x: x[1])})
+        "countries": sorted([[slug(c), cname.get(c, c), int(n)] for c, n in P.country.value_counts().items()], key=lambda x: x[1])})
     print(f"built {len(P)} competitors from export {date}")
 
 if __name__ == "__main__":
