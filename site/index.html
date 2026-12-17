@@ -20,10 +20,11 @@ select,input,button{font:inherit;color:var(--fg);background:var(--row);border:1p
 input{flex:1;min-width:180px}
 button:disabled{opacity:.4}
 :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.wrap{overflow-x:auto}
+.wrap{overflow:auto;max-height:75vh}
 table{width:100%;border-collapse:collapse;background:var(--row)}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--mute);font-weight:600;font-size:13px}
+thead th{position:sticky;top:0;z-index:2;background:var(--row);box-shadow:inset 0 -1px 0 var(--line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .e{font-size:13px;color:var(--mute);padding:7px 6px}
 td.e{color:var(--fg)}
@@ -44,7 +45,7 @@ a{color:var(--acc)}
 <p class="lead">スピードキューブ 全種目力ランキング</p>
 <p class="sub">17種目の記録を十種競技(デカスロン)型の採点表で点数化し、合計した指標です。行を選ぶと種目別の点数を表示します。
   <!-- 記事のURLを href に入れてください。空のままならリンクは表示されません。 -->
-  <a id="about" href="">詳しくはこちら</a></p>
+  <a id="about" href="https://note.com/ironcuber333/n/n10e4101be592">詳しくはこちら</a></p>
 <div class="ctl">
   <select id="region" aria-label="地域"></select>
   <input id="q" type="search" placeholder="名前またはWCA IDで絞り込み" aria-label="絞り込み">
